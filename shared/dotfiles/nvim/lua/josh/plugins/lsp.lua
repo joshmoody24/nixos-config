@@ -16,12 +16,11 @@ return {
 		local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 		mason_lspconfig.setup({
-			ensure_installed = { "html", "emmet_ls", "pyright", "lua_ls" },
+			ensure_installed = { "html", "pyright", "lua_ls" },
 		})
 
 		-- Modern approach: use vim.lsp.config instead of lspconfig.server.setup()
 		vim.lsp.config("html", { capabilities = capabilities })
-		vim.lsp.config("emmet_ls", { capabilities = capabilities })
 		vim.lsp.config("pyright", { capabilities = capabilities })
 		vim.lsp.config("lua_ls", {
 			capabilities = capabilities,
@@ -63,7 +62,7 @@ return {
 		vim.lsp.enable("fennel_ls")
 
 		mason_tool_installer.setup({
-			ensure_installed = { "prettierd", "stylua", "eslint_d" },
+			ensure_installed = { "prettierd", "stylua" },
 		})
 	end,
 }

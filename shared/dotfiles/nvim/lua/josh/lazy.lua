@@ -18,10 +18,6 @@ require("lazy").setup(
     { import = "josh.plugins.lsp" },
   },
   {
-    checker = {
-      enabled = true,
-      notify = false,
-    },
     change_detection = {
       notify = false,
     },
