@@ -180,6 +180,14 @@ in
 
     typescript
     ast-grep
+
+    # Neovim language servers and formatters (lua/josh/plugins/lsp.lua, formatting.lua)
+    lua-language-server
+    pyright
+    vscode-langservers-extracted
+    clang-tools
+    prettierd
+    stylua
   ];
 
   home.sessionVariables = {
