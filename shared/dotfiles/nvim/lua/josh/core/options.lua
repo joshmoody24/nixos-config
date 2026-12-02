@@ -25,6 +25,11 @@ opt.signcolumn = "yes"
 
 opt.backspace = "indent,eol,start"
 
+-- Buffers with a language server use its completion instead (core/lsp.lua).
+opt.autocomplete = true
+opt.complete = ".,w,b"
+opt.completeopt = "menuone,noselect,popup,fuzzy"
+
 -- clipboard
 -- opt.clipboard:append("unnamedplus")
 
