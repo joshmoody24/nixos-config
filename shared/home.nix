@@ -77,6 +77,14 @@ in
     # (lua/josh/plugins/completion.lua), since it hides the packpath.
     ".local/share/nvim/nix/blink.cmp".source = pkgs.vimPlugins.blink-cmp;
 
+    # SWI-Prolog loads packs from here at startup. This one is the Prolog language server.
+    ".local/share/swi-prolog/pack/lsp_server".source = pkgs.fetchFromGitHub {
+      owner = "jamesnvc";
+      repo = "lsp_server";
+      rev = "v3.18.2";
+      hash = "sha256-hiTb9ijjIB5u7sMD78n5jf/FAmo417hZQDlmPsxY7q0=";
+    };
+
     # lazy.nvim rewrites this on update, so it points at the checkout rather
     # than the store. A store copy would be read-only, and a committed lock
     # would never reach nvim.
