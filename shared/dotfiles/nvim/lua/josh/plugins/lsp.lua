@@ -32,8 +32,14 @@ return {
 				},
 			},
 		})
-		vim.lsp.config("tsc", { capabilities = capabilities })
-		vim.lsp.enable("tsc")
+		-- In redo, tsrs loaded the merchant app 5x faster than tsc --lsp, in half the memory.
+		vim.lsp.config("tsrs", {
+			capabilities = capabilities,
+			cmd = { "tsrs", "--lsp", "--stdio" },
+			filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+			root_markers = { { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" }, ".git" },
+		})
+		vim.lsp.enable("tsrs")
 
 		-- MDX Language Server
 		vim.lsp.config("mdx", {

@@ -138,6 +138,7 @@ in
     unzip
     python314
     nodejs
+    tsrs
     tsx
     gcc
     tree-sitter
