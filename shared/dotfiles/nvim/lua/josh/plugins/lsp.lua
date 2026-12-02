@@ -32,6 +32,6 @@ return {
 			root_markers = { "project.godot", ".git" },
 		})
 
-		vim.lsp.enable({ "tsrs", "lua_ls", "pyright", "html", "clangd", "fennel_ls", "mdx", "gdscript" })
+		vim.lsp.enable({ "tsrs", "lua_ls", "pyright", "html", "clangd", "clojure_lsp", "fennel_ls", "mdx", "gdscript" })
 	end,
 }
