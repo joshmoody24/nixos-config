@@ -29,6 +29,8 @@ return {
 			cmd = { "tsrs", "--lsp", "--stdio" },
 			filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
 			root_markers = { { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" }, ".git" },
+			-- Auto-import completions from npm packages were a quarter of the list.
+			settings = { ["js/ts"] = { preferences = { autoImportFileExcludePatterns = { "**/node_modules/**" } } } },
 		})
 		vim.lsp.enable("tsrs")
 

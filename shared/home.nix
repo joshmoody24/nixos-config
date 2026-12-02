@@ -73,6 +73,10 @@ in
       recursive = true;
     };
 
+    # Plugins with compiled parts come from nixpkgs; lazy.nvim loads them by path
+    # (lua/josh/plugins/completion.lua), since it hides the packpath.
+    ".local/share/nvim/nix/blink.cmp".source = pkgs.vimPlugins.blink-cmp;
+
     # lazy.nvim rewrites this on update, so it points at the checkout rather
     # than the store. A store copy would be read-only, and a committed lock
     # would never reach nvim.

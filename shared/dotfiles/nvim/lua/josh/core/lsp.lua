@@ -3,26 +3,6 @@
   	callback = function(ev)
   		local opts = { buffer = ev.buf, silent = true }
 
-  		-- 'autocomplete' drops the server's answers because they arrive
-  		-- asynchronously, so the server drives the menu here instead.
-  		local client = vim.lsp.get_client_by_id(ev.data.client_id)
-  		if client and client:supports_method("textDocument/completion") then
-  			vim.bo[ev.buf].autocomplete = false
-  			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-  			vim.api.nvim_create_autocmd("InsertCharPre", {
-  				group = vim.api.nvim_create_augroup("LspCompleteAsYouType" .. ev.buf, {}),
-  				buffer = ev.buf,
-  				callback = function()
-  					if vim.v.char:match("[%w_]") and vim.fn.pumvisible() == 0 then
-  						vim.lsp.completion.get()
-  					end
-  				end,
-  			})
-  		end
-
-  		opts.desc = "Show completions"
-  		vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, opts)
-
   		opts.desc = "Show LSP references"
   		vim.keymap.set("n", "gR", function() Snacks.picker.lsp_references() end, opts)
 
