@@ -111,6 +111,8 @@ binds {
     Mod+Y      hotkey-overlay-title="Clipboard History" { spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"; }
     Mod+Alt+L  hotkey-overlay-title="Lock the Screen" { spawn "swaylock"; }
     Mod+N      hotkey-overlay-title="Dismiss Notifications" { spawn "makoctl" "dismiss" "--all"; }
+    Mod+Semicolon hotkey-overlay-title="Click with Hints" { spawn "hints"; }
+    Mod+P         hotkey-overlay-title="Scroll with Hints" { spawn "hints" "--mode" "scroll"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }

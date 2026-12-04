@@ -1,0 +1,24 @@
+--- a/hints/huds/overlay.py
++++ b/hints/huds/overlay.py
+@@ -122,6 +122,7 @@
+ 
+         self.connect("destroy", self._on_destroy)
+         self.connect("key-press-event", self.on_key_press)
++        self.connect("focus-out-event", self.on_focus_out)
+         self.connect("show", self.on_show)
+         self.drawing_area.connect("draw", self.on_draw)
+ 
+@@ -545,6 +546,13 @@
+             # Finish last so the completion callback runs with a fully populated mouse_action.
+             self._finish()
+ 
++    def on_focus_out(self, *_):
++        # An overlay that loses the keyboard can never see the exit key, so it
++        # would stay open and the daemon would refuse every later trigger.
++        # Hiding also takes focus, hence the visibility check.
++        if self.get_visible():
++            self._finish()
++
+     def on_show(self, window):
+         """Setup window on show.
+ 

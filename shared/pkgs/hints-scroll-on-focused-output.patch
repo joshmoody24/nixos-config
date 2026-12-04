@@ -1,0 +1,19 @@
+--- a/hints/hints.py
++++ b/hints/hints.py
+@@ -476,11 +476,14 @@
+         case "hint":
+             hint_mode(config, window_system, launch_time)
+         case "scroll":
++            # Compositors like niri only send keys to overlays on the focused
++            # output, so the interceptor has to sit on the focused window's.
++            x, y, *_ = window_system.focused_window_extents
+             display_gtk_window(
+                 window_system,
+                 InterceptorWindow,
+-                0,
+-                0,
++                x,
++                y,
+                 1,
+                 1,
+                 gkt_window_args=({"action": "scroll"}, config),

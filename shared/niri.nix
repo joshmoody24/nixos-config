@@ -35,6 +35,8 @@ in
     };
   };
 
+  imports = [ ./hints.nix ];
+
   config = {
   home.packages = with pkgs; [
     # X11 apps have no way to reach a Wayland-only compositor without this.

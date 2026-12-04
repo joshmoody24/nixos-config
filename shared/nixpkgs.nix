@@ -8,6 +8,7 @@
     (final: prev: {
       deque = final.callPackage ./pkgs/deque.nix { };
       dusklight = final.callPackage ./pkgs/dusklight.nix { };
+      hints = final.callPackage ./pkgs/hints.nix { };
       tsrs = final.callPackage ./pkgs/tsrs.nix { };
     })
   ];
