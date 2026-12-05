@@ -113,6 +113,7 @@ binds {
     Mod+N      hotkey-overlay-title="Dismiss Notifications" { spawn "makoctl" "dismiss" "--all"; }
     Mod+Semicolon hotkey-overlay-title="Click with Hints" { spawn "hints"; }
     Mod+P         hotkey-overlay-title="Scroll with Hints" { spawn "hints" "--mode" "scroll"; }
+    Insert        hotkey-overlay-title="Toggle Morse Mouse" { spawn "morse-mouse" "toggle"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }

@@ -8,7 +8,7 @@
   "spacing": 12,
   "modules-left": ["custom/workspaces", "niri/window"],
   "modules-center": ["clock"],
-  "modules-right": ["custom/recording", "tray", "pulseaudio", "backlight", "network", "battery"],
+  "modules-right": ["custom/morse", "custom/recording","tray", "pulseaudio", "backlight", "network", "battery"],
 
   "niri/window": {
     "max-length": 60
@@ -25,6 +25,13 @@
   "clock": {
     "format": "{:%a %b %e   %I:%M %p}",
     "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  // Shows only while the mouse types Morse, with the letter in progress.
+  "custom/morse": {
+    "exec": "morse-mouse watch",
+    "return-type": "json",
+    "tooltip": false
   },
 
   "custom/recording": {

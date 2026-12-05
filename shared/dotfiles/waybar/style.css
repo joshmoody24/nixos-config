@@ -45,6 +45,11 @@ window#waybar {
   color: #@error@;
 }
 
+#custom-morse {
+  padding: 0 8px;
+  color: #@accent@;
+}
+
 #custom-recording {
   padding: 0 8px;
   color: #@error@;

@@ -27,6 +27,13 @@ apply() {
   sudo systemctl enable --now restore-shadow-group.timer
   sudo systemctl start restore-shadow-group.service
 
+  # morse-mouse grabs mice to read their buttons. uaccess grants that to
+  # whoever is logged in at the seat, with no group change or re-login, and
+  # only applies before 73-seat-late.rules, hence the 70.
+  install_system_file 644 /etc/udev/rules.d/70-morse-mouse.rules \
+    'SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"' \
+    sudo sh -c 'udevadm control --reload && udevadm trigger --subsystem-match=input --action=change'
+
   if [ ! -x "$NIRI_SESSION_BIN" ]; then
     echo "niri is not installed yet; the login screen entry needs another apply."
     return

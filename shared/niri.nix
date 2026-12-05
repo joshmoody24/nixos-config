@@ -35,7 +35,7 @@ in
     };
   };
 
-  imports = [ ./hints.nix ];
+  imports = [ ./hints.nix ./morse-mouse.nix ];
 
   config = {
   home.packages = with pkgs; [

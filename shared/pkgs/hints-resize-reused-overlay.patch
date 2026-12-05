@@ -1,0 +1,12 @@
+--- a/hints/huds/overlay.py
++++ b/hints/huds/overlay.py
+@@ -197,6 +197,9 @@
+         self.active_layer = 0
+         self._layers_dirty = True
+ 
++        # A reshown layer-shell window ignores resize() and keeps its first
++        # size; it follows its content's size request instead.
++        self.drawing_area.set_size_request(width, height)
+         self.resize(width, height)
+         self.move(x_pos, y_pos)
+         self.drawing_area.queue_draw()

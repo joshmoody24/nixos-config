@@ -9,6 +9,7 @@
       deque = final.callPackage ./pkgs/deque.nix { };
       dusklight = final.callPackage ./pkgs/dusklight.nix { };
       hints = final.callPackage ./pkgs/hints.nix { };
+      morse-mouse = final.callPackage ./pkgs/morse-mouse.nix { };
       tsrs = final.callPackage ./pkgs/tsrs.nix { };
     })
   ];
