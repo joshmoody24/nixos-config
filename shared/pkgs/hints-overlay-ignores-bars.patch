@@ -1,0 +1,12 @@
+--- a/hints/hints.py
++++ b/hints/hints.py
+@@ -115,6 +115,9 @@
+         GtkLayerShell.set_anchor(window, GtkLayerShell.Edge.TOP, True)
+         GtkLayerShell.set_anchor(window, GtkLayerShell.Edge.LEFT, True)
+         GtkLayerShell.set_layer(window, GtkLayerShell.Layer.OVERLAY)
++        # Hint positions are measured from the output's edge, so the overlay
++        # must not be pushed aside by bars that reserve space there.
++        GtkLayerShell.set_exclusive_zone(window, -1)
+         GtkLayerShell.set_keyboard_mode(window, GtkLayerShell.KeyboardMode.EXCLUSIVE)
+         GtkLayerShell.set_namespace(
+             window, "hints"

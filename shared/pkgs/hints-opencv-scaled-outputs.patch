@@ -1,0 +1,34 @@
+--- a/hints/backends/opencv.py
++++ b/hints/backends/opencv.py
+@@ -62,15 +62,14 @@
+                 # in sway, we need to exclude the top bar from the screenshot region
+                 window_extents_offsets = (0, self.window_system.bar_height, 0, 0)
+ 
+-        gray_image = cvtColor(
+-            array(
+-                self.screenshot(
+-                    self.window_system.focused_window_extents,
+-                    window_extents_offsets=window_extents_offsets,
+-                )
+-            ),
+-            COLOR_BGR2GRAY,
++        screenshot = self.screenshot(
++            self.window_system.focused_window_extents,
++            window_extents_offsets=window_extents_offsets,
+         )
++        # On a scaled output the screenshot is in physical pixels, while
++        # window extents and the overlay are in logical ones.
++        scale = self.window_system.focused_window_extents[2] / screenshot.width
++        gray_image = cvtColor(array(screenshot), COLOR_BGR2GRAY)
+ 
+         edges = Canny(
+             gray_image,
+@@ -87,7 +86,7 @@
+         contours, _ = findContours(dilated_edges, RETR_LIST, CHAIN_APPROX_SIMPLE)
+ 
+         for contour in contours:
+-            x, y, w, h = boundingRect(contour)
++            x, y, w, h = (round(v * scale) for v in boundingRect(contour))
+             children.append(
+                 Child(
+                     absolute_position=(
