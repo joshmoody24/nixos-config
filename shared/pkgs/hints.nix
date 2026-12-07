@@ -19,6 +19,7 @@ python3Packages.buildPythonApplication rec {
     ./hints-resize-reused-overlay.patch
     ./hints-opencv-scaled-outputs.patch
     ./hints-overlay-ignores-bars.patch
+    ./hints-close-replaced-mouse.patch
   ];
 
   # Its install hook writes a hintsd unit into $HOME; home-manager owns that unit.

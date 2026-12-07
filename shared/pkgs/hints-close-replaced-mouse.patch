@@ -1,0 +1,23 @@
+--- a/hints/service.py
++++ b/hints/service.py
+@@ -148,6 +148,10 @@
+             name="Hints absolute mouse",
+         )
+ 
++    def close(self):
++        self.relative_mouse.close()
++        self.absolute_mouse.close()
++
+     def scroll(self, x: int, y: int, *_args, **_kwargs):
+         """Scroll event.
+ 
+@@ -377,7 +381,9 @@
+ 
+         :param screen: The screen object for the event.
+         """
++        self.mouse.close()
+         self.mouse = Mouse(*_virtual_screen_size())
++        self._mouse_adapter = _DaemonMouse(self.mouse)
+ 
+     def socket_connection(self):
+         """Handle socket connection events.
