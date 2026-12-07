@@ -1,4 +1,4 @@
-{ lib, rustPlatform, fetchFromGitHub, git }:
+{ lib, rustPlatform, fetchFromGitHub, git, aws-lc, pkg-config }:
 
 rustPlatform.buildRustPackage rec {
   pname = "deque";
@@ -12,6 +12,10 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-Qq7MN49xZ7Aw0JTnIVrIsEsV0zOHWxJ6DzYyo6kKc5M=";
+
+  # nixpkgs' cargo setup hook sets AWS_LC_SYS_USE_SYSTEM=1, so aws-lc-sys needs the system lib.
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ aws-lc ];
 
   # One test renders a file's history, so it shells out to git.
   nativeCheckInputs = [ git ];
