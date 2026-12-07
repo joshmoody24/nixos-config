@@ -25,11 +25,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793193205,
-        "narHash": "sha256-X6xa6sGA7RnJQuZGbFMC+K+KToWAlBDCCjJXfTwEPsw=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "095fef2f265c3c0da4fe315efba8f8a04495ab34",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -62,11 +62,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793540411,
-        "narHash": "sha256-fiPJ88izTVucjeo2EQ3jk4aWmLg03I1D4vxnX2QjEgE=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0bb2eedc20e4739f29e8045034f2828ad7054f8f",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -83,11 +83,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791238135,
-        "narHash": "sha256-tbNhnAm6LbU1rte2TDUZjoufD7pK9tKNHfZFjeKUD38=",
+        "lastModified": 1794947058,
+        "narHash": "sha256-togWZO6I9OhGwVNS+zl2FWYQDunXXmGq96NfMmGwRF0=",
         "ref": "refs/heads/main",
-        "rev": "c9f4e00e62ce061c1d1bab51c99fde9cb6ca379f",
-        "revCount": 29,
+        "rev": "644d7aa36e5537768b460af671a24d3aeaa0d94f",
+        "revCount": 34,
         "type": "git",
         "url": "ssh://git@github.com/joshmoody24/redo-dashboard.git"
       },
