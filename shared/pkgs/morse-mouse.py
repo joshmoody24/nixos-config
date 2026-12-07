@@ -63,6 +63,18 @@ def is_mouse_with_thumb_buttons(device):
     )
 
 
+def device_nodes():
+    """(path, inode) pairs. A replugged device can reuse a path, but its node
+    is new."""
+    nodes = set()
+    for path in evdev.list_devices():
+        try:
+            nodes.add((path, os.stat(path).st_ino))
+        except FileNotFoundError:
+            pass
+    return nodes
+
+
 class Morse:
     def __init__(self):
         typed = [key_for(c)[0] for c in LETTERS.values()]
@@ -193,12 +205,19 @@ class Morse:
                 passthrough.write_event(event)
 
     async def watch_for_mice(self):
+        # Opening a device takes ~15ms and stalls every mouse passing through
+        # here, so each device node is opened only once.
+        checked = set()
         while True:
-            for path in set(evdev.list_devices()) - self.mouse_tasks.keys():
+            nodes = device_nodes()
+            checked &= nodes
+            for node in nodes - checked:
+                path = node[0]
                 try:
                     device = evdev.InputDevice(path)
                 except OSError:
                     continue
+                checked.add(node)
                 if is_mouse_with_thumb_buttons(device):
                     print(f"Grabbing {device.name} at {path}", flush=True)
                     self.mouse_tasks[path] = asyncio.create_task(
