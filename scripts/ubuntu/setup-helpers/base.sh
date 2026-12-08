@@ -77,6 +77,21 @@ vm.watermark_scale_factor=125
 vm.page-cluster=0' \
     sudo sysctl --system --quiet
 
+  # Ubuntu only lets apps with an AppArmor profile create user namespaces, and
+  # its stock chrome profile names /opt, not /nix/store. Without one, Chromium
+  # apps fall back to a setuid sandbox the store cannot hold, and abort.
+  install_system_file 644 /etc/apparmor.d/nix-chromium-apps 'abi <abi/4.0>,
+include <tunables/global>
+
+profile nix-chrome /nix/store/*-google-chrome-*/share/google/chrome/chrome flags=(unconfined) {
+  userns,
+}
+
+profile nix-slack /nix/store/*-slack-*/lib/slack/slack flags=(unconfined) {
+  userns,
+}' \
+    sudo apparmor_parser -r /etc/apparmor.d/nix-chromium-apps
+
   install_system_file 644 /etc/default/earlyoom \
     "EARLYOOM_ARGS=\"-r 60 -m 5 -s 5 --avoid '(^|/)(systemd|Xorg|gnome-shell|sshd)\$' --prefer '(^|/)(node|tsc|tsserver|esbuild)\$'\"" \
     sudo systemctl restart earlyoom
