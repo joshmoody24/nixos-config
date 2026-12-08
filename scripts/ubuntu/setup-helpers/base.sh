@@ -71,7 +71,9 @@ PRIORITY=100' \
     sudo systemctl restart zramswap
 
   # Tuning for zram-backed swap: prefer compressing pages over evicting code.
-  install_system_file 644 /etc/sysctl.d/99-zram.conf 'vm.swappiness=180
+  # Not in /etc/sysctl.d, which a JumpCloud CIS policy empties every few
+  # minutes. The name must not collide with a file it leaves empty there.
+  install_system_file 644 /usr/local/lib/sysctl.d/90-zram-tuning.conf 'vm.swappiness=180
 vm.watermark_boost_factor=0
 vm.watermark_scale_factor=125
 vm.page-cluster=0' \
