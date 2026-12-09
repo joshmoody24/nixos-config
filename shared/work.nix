@@ -86,6 +86,7 @@ in
     ".bashrc.local".text = ''
       completion="''${REDO_ROOT:-$HOME/code/redo}/tools/bazel-completion.bash"
       [ -f "$completion" ] && source "$completion"
+      command -v mise >/dev/null && eval "$(mise activate bash)"
     '';
 };
 }
