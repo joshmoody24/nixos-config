@@ -163,6 +163,7 @@ in
     antigravity-cli
     codex
     claude-code
+    claude-move
     opencode
     gh
     glab
