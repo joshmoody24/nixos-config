@@ -17,6 +17,14 @@ bootstrap() {
 }
 
 apply() {
+  # Agent sessions run here while the laptop it's driven from travels, so a
+  # closed lid must not suspend it. Reload applies this without logging anyone out.
+  install_system_file 644 /etc/systemd/logind.conf.d/lid-ignore.conf '[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore' \
+    sudo systemctl reload systemd-logind
+
   # The iwlwifi card drops the link for a minute at a time when it powers down,
   # which takes the tailnet with it. This machine exists to be reachable, so the
   # battery is the cheaper thing to spend.
