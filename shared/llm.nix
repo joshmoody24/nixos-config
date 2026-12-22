@@ -117,7 +117,13 @@ in
     # model), so leaving it up costs little and pi never has to be told where
     # to connect.
     systemd.user.services.llama-router = {
-      Unit.Description = "llama.cpp router for local coding models";
+      Unit = {
+        Description = "llama.cpp router for local coding models";
+        # Give up after 5 crashes: a missing GPU won't come back by itself (the
+        # thinkpad's restarted every 5 s for weeks).
+        StartLimitIntervalSec = 300;
+        StartLimitBurst = 5;
+      };
       Service = {
         ExecStart = lib.getExe llmServe;
         Restart = "on-failure";
