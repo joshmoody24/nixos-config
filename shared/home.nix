@@ -37,6 +37,32 @@ let
     (lang: lib.nameValuePair ".config/nvim/queries/${lang}"
       { source = "${pkgs.vimPlugins.nvim-treesitter}/runtime/queries/${lang}"; })
     (treesitterLanguages ++ treesitterQueryOnly));
+
+  # T3 disables antigravity and opencode by default and writes UI settings to
+  # this file, so we merge instead of symlinking from the store.
+  seedT3Settings = pkgs.writeShellApplication {
+    name = "seed-t3-settings";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      settings="$HOME/.t3/userdata/settings.json"
+      mkdir -p "$(dirname "$settings")"
+      existing=$(jq . "$settings" 2>/dev/null || echo '{}')
+      jq --arg agy "${lib.getExe pkgs.antigravity-cli}" '
+        .providerInstances.antigravity = (
+          (.providerInstances.antigravity // {})
+          | .driver = "antigravity"
+          | .enabled = true
+          | .config = ((.config // {}) | .binaryPath = $agy)
+        )
+        | .providerInstances.opencode = (
+          (.providerInstances.opencode // {})
+          | .driver = "opencode"
+          | .enabled = true
+        )
+      ' <<<"$existing" > "$settings.tmp"
+      mv "$settings.tmp" "$settings"
+    '';
+  };
 in
 {
   imports = [ ./theme.nix ];
@@ -165,6 +191,12 @@ in
     claude-code
     claude-move
     opencode
+    (config.lib.nixGL.wrap (t3code.override {
+      enableClaude = true;
+      enableOpencode = true;
+      enableGitLab = true;
+      browser = config.lib.nixGL.wrap google-chrome;
+    }))
     gh
     glab
     github-copilot-cli
@@ -203,6 +235,10 @@ in
     EDITOR = "nvim";
     VISUAL = "nvim";
   };
+
+  home.activation.seedT3Settings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${lib.getExe seedT3Settings}
+  '';
 
   fonts.fontconfig.enable = true;
 

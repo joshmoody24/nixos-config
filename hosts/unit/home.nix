@@ -3,7 +3,6 @@
 {
   imports = [
     ../../shared/home.nix
-    ../../shared/llm.nix
     ../../shared/niri.nix
     ../../shared/webcam-white-balance.nix
   ];

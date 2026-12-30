@@ -20,7 +20,6 @@ in
     ../../shared/home.nix
     ../../shared/ubuntu.nix
     ../../shared/work.nix
-    ../../shared/llm.nix
     ../../shared/niri.nix
   ];
 
