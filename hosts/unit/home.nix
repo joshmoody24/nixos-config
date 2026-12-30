@@ -26,7 +26,14 @@
     # gqrx # temporarily disabled - gr-osmosdr broken with Boost 1.89.0
     rtl-sdr
     krita
+
     # aseprite # temporarily disabled - skia-aseprite broken with Clang 23
+
+    # Sliders for tuning whiteBalance below. Unlike guvcview it sets controls
+    # without claiming the video stream, so it works while a call is live.
+    cameractrls-gtk4
+    v4l-utils # v4l2-ctl, and qv4l2 for the same job in Qt
+    aseprite
     ardour
 
     prismlauncher
