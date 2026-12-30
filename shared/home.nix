@@ -38,16 +38,26 @@ let
       { source = "${pkgs.vimPlugins.nvim-treesitter}/runtime/queries/${lang}"; })
     (treesitterLanguages ++ treesitterQueryOnly));
 
-  # T3 disables antigravity and opencode by default and writes UI settings to
-  # this file, so we merge instead of symlinking from the store.
+  # T3 disables antigravity, opencode, and network access by default and writes
+  # UI settings to these files, so we merge instead of symlinking from the store.
   seedT3Settings = pkgs.writeShellApplication {
     name = "seed-t3-settings";
     runtimeInputs = [ pkgs.jq ];
     text = ''
-      settings="$HOME/.t3/userdata/settings.json"
-      mkdir -p "$(dirname "$settings")"
-      existing=$(jq . "$settings" 2>/dev/null || echo '{}')
-      jq --arg agy "${lib.getExe pkgs.antigravity-cli}" '
+      userdata="$HOME/.t3/userdata"
+      mkdir -p "$userdata"
+
+      merge_json() {
+        local file="$1"
+        shift
+        local existing
+        existing=$(jq . "$file" 2>/dev/null || echo '{}')
+        jq "$@" <<<"$existing" > "$file.tmp"
+        mv "$file.tmp" "$file"
+      }
+
+      # shellcheck disable=SC2016
+      merge_json "$userdata/settings.json" --arg agy "${lib.getExe pkgs.antigravity-cli}" '
         .providerInstances.antigravity = (
           (.providerInstances.antigravity // {})
           | .driver = "antigravity"
@@ -59,8 +69,11 @@ let
           | .driver = "opencode"
           | .enabled = true
         )
-      ' <<<"$existing" > "$settings.tmp"
-      mv "$settings.tmp" "$settings"
+      '
+
+      merge_json "$userdata/desktop-settings.json" '
+        .serverExposureMode = "network-accessible"
+      '
     '';
   };
 in
