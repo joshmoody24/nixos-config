@@ -26,7 +26,7 @@
     # gqrx # temporarily disabled - gr-osmosdr broken with Boost 1.89.0
     rtl-sdr
     krita
-    aseprite
+    # aseprite # temporarily disabled - skia-aseprite broken with Clang 23
     ardour
 
     prismlauncher
