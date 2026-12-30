@@ -205,9 +205,6 @@ in
     claude-move
     opencode
     (config.lib.nixGL.wrap (t3code.override {
-      enableClaude = true;
-      enableOpencode = true;
-      enableGitLab = true;
       browser = config.lib.nixGL.wrap google-chrome;
     }))
     gh

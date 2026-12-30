@@ -95,6 +95,14 @@ profile nix-slack /nix/store/*-slack-*/lib/slack/slack flags=(unconfined) {
 
 profile nix-electron /nix/store/*-electron-*/libexec/electron/electron flags=(unconfined) {
   userns,
+}
+
+profile nix-bwrap /nix/store/*-bubblewrap-*/bin/bwrap flags=(unconfined) {
+  userns,
+}
+
+profile nix-t3code /nix/store/*-t3code-desktop-*-extracted/t3code flags=(unconfined) {
+  userns,
 }' \
     sudo apparmor_parser -r /etc/apparmor.d/nix-chromium-apps
 
